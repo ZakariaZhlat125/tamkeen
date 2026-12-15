@@ -1,11 +1,9 @@
 @php
     $piLocale = app()->getLocale();
     $piBase = '/' . $piLocale;
-    $piLogo = !empty($generalSettings['logo']) ? $generalSettings['logo'] : null;
-    $piSiteName = !empty($generalSettings['site_name']) ? $generalSettings['site_name'] : '';
-    $piSiteEmail = !empty($generalSettings['site_email']) ? $generalSettings['site_email'] : 'info@tamkeen-training.com';
-    $piSitePhone = !empty($generalSettings['site_phone']) ? $generalSettings['site_phone'] : '966-566111404';
-    $piSitePhone = '+' . ltrim($piSitePhone, '+');
+    $piSiteName = __('brand.full_name');
+    $piSiteEmail = config('brand.email');
+    $piSitePhone = config('brand.phone');
 
     // Address from the contact page settings; clicking it opens Google Maps.
     $piContact = getContactPageSettings();
@@ -16,13 +14,10 @@
         ? $piContact['latitude'] . ',' . $piContact['longitude']
         : $piAddress;
 
-    $piSocials = [
-        ['icon' => 'pi-i-x', 'label' => 'X', 'url' => '#'],
-        ['icon' => 'pi-i-in', 'label' => 'LinkedIn', 'url' => '#'],
-        ['icon' => 'pi-i-ig', 'label' => 'Instagram', 'url' => '#'],
-        ['icon' => 'pi-i-fb', 'label' => 'Facebook', 'url' => 'https://www.facebook.com/EjabeeInteraction'],
-        ['icon' => 'pi-i-snap', 'label' => 'Snapchat', 'url' => 'https://t.snapchat.com/6OG4LLJP'],
+    $piSocialLabels = [
+        'x' => 'X', 'in' => 'LinkedIn', 'ig' => 'Instagram', 'fb' => 'Facebook', 'snap' => 'Snapchat',
     ];
+    $piSocials = array_filter(config('brand.socials'), fn ($url) => is_string($url) && str_starts_with($url, 'https://'));
 
     $piPolicies = [
         ['title' => __('home.privacy_policy'), 'url' => $piBase . '/pages/policy'],
@@ -59,13 +54,13 @@
        الفوتر
        ========================================================= */
     .pi-footer {
-        position: relative; overflow: hidden; background: var(--pi-c-navy); color: #c9d8e6; text-align: start;
+        position: relative; overflow: hidden; background: var(--pi-c-navy); color: #d7e7df; text-align: start;
         font-family: var(--pi-f-body); font-size: 1.0625rem; line-height: 1.75; -webkit-font-smoothing: antialiased;
     }
     .pi-footer *, .pi-footer *::before, .pi-footer *::after { box-sizing: border-box; }
     .pi-footer::before {
         content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
-        background: radial-gradient(40% 60% at 10% 0%, rgba(0, 107, 163, .35), transparent 70%);
+        background: radial-gradient(40% 60% at 10% 0%, rgba(40, 122, 100, .35), transparent 70%);
     }
     .pi-footer ul { margin: 0; padding: 0; list-style: none; }
     .pi-footer p { margin: 0; }
@@ -75,15 +70,14 @@
 
     .pi-footer .pi-footer-grid { position: relative; display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.3fr; gap: 36px; padding-block: 56px 40px; }
     .pi-footer .pi-footer-brand { display: grid; gap: 14px; align-content: start; }
-    .pi-footer .pi-logo-plate { display: block; background: #fff; border-radius: 12px; padding: 10px 14px; width: fit-content; }
-    .pi-footer .pi-logo-plate img { height: 44px; width: auto; }
-    .pi-footer .pi-footer-brand p { font-size: var(--pi-fs-sm); line-height: 1.8; color: #a9bfd3; max-width: 34ch; }
+    .pi-footer .pi-logo-plate { display: inline-flex; background: #f7f8f2; border-radius: 12px; padding: 10px 14px; width: fit-content; }
+    .pi-footer .pi-footer-brand p { font-size: var(--pi-fs-sm); line-height: 1.8; color: #bacfc3; max-width: 34ch; }
     .pi-footer .pi-socials { display: flex; flex-wrap: wrap; gap: 8px; }
     .pi-footer .pi-socials a {
         width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
         background: rgba(255, 255, 255, .07); color: #fff; transition: background-color .25s, transform .25s;
     }
-    .pi-footer .pi-socials a:hover { background: var(--pi-c-orange); color: #fff; transform: translateY(-3px); }
+    .pi-footer .pi-socials a:hover { background: var(--pi-c-orange); color: #172e29; transform: translateY(-3px); }
     .pi-footer .pi-socials svg { width: 17px; height: 17px; }
 
     .pi-footer .pi-f-title {
@@ -103,28 +97,28 @@
     .pi-footer .pi-f-col li a:hover::before { opacity: 1; transform: translateY(-2px) scale(1.5); }
 
     .pi-footer .pi-newsletter p { font-size: var(--pi-fs-sm); margin-bottom: 4px; color: #fff; }
-    .pi-footer .pi-newsletter small { display: block; color: #3d9bd8; font-size: var(--pi-fs-xs); margin-bottom: 12px; }
+    .pi-footer .pi-newsletter small { display: block; color: #a8d8c4; font-size: var(--pi-fs-xs); margin-bottom: 12px; }
     .pi-footer .pi-nl-form { display: grid; gap: 10px; margin: 0; }
     .pi-footer .pi-nl-form input {
         width: 100%; height: 46px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .08);
-        background: #0f3456; color: #fff; padding-inline: 14px; font: inherit; font-size: var(--pi-fs-sm);
+        background: #183d34; color: #fff; padding-inline: 14px; font: inherit; font-size: var(--pi-fs-sm);
         /* اتجاه الحقل يتبع لغة الصفحة: يبدأ النص من اليمين في العربية ومن اليسار في الإنجليزية */
         direction: inherit; text-align: start;
     }
-    .pi-footer .pi-nl-form input::placeholder { color: #6f8ea8; }
+    .pi-footer .pi-nl-form input::placeholder { color: #a1bbae; }
     .pi-footer .pi-nl-form input:focus { outline: 2px solid var(--pi-c-sky); outline-offset: 1px; }
     .pi-footer .pi-nl-form .pi-btn { width: 100%; }
 
     /* شعارات وسائل الدفع */
     .pi-footer .pi-footer-pay { display: grid; gap: 8px; margin-top: 4px; }
-    .pi-footer .pi-pay-label { font-size: var(--pi-fs-xs); font-weight: 600; color: #a9bfd3; }
+    .pi-footer .pi-pay-label { font-size: var(--pi-fs-xs); font-weight: 600; color: #bacfc3; }
     .pi-footer .pi-pay-list { display: flex; flex-wrap: wrap; gap: 8px; }
     .pi-footer .pi-pay-list li { width: 56px; height: 36px; padding: 6px 8px; border-radius: 8px; background: #fff; overflow: hidden; }
     .pi-footer .pi-pay-list li.is-flush { padding: 0; }
     .pi-footer .pi-pay-list img { width: 100%; height: 100%; object-fit: contain; }
 
     .pi-footer .pi-footer-bottom {
-        position: relative; background: var(--pi-c-navy-900); color: #6d8aa6; font-size: var(--pi-fs-xs);
+        position: relative; background: var(--pi-c-navy-900); color: #a1bbae; font-size: var(--pi-fs-xs);
         padding-block: 16px calc(16px + env(safe-area-inset-bottom, 0px));
     }
     .pi-footer .pi-footer-bottom .pi-container { display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; }
@@ -186,21 +180,21 @@
 <footer class="pi-footer">
     <div class="pi-container pi-footer-grid">
         <div class="pi-footer-brand">
-            @if(!empty($piLogo))
-                <a class="pi-logo-plate" href="{{ $piBase }}" aria-label="{{ $piSiteName }}">
-                    <img src="{{ $piLogo }}" alt="{{ $piSiteName }}" loading="lazy">
-                </a>
-            @endif
+            <a class="pi-logo-plate" href="{{ $piBase }}" aria-label="{{ $piSiteName }}">
+                @include('web.default.includes.brand_wordmark')
+            </a>
 
             <p>{{ trim(__('home.about_desc')) }}</p>
 
-            <div class="pi-socials">
-                @foreach($piSocials as $piSocial)
-                    <a href="{{ $piSocial['url'] }}" target="_blank" rel="noopener" aria-label="{{ $piSocial['label'] }}">
-                        <svg aria-hidden="true"><use href="#{{ $piSocial['icon'] }}"/></svg>
-                    </a>
-                @endforeach
-            </div>
+            @if($piSocials)
+                <div class="pi-socials">
+                    @foreach($piSocials as $network => $url)
+                        <a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ $piSocialLabels[$network] }}">
+                            <svg aria-hidden="true"><use href="#pi-i-{{ $network }}"/></svg>
+                        </a>
+                    @endforeach
+                </div>
+            @endif
 
             <div class="pi-footer-pay">
                 <span class="pi-pay-label">{{ __('footer.payment_methods') }}</span>
@@ -254,10 +248,12 @@
                     <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($piMapQuery) }}" target="_blank" rel="noopener">{{ $piAddress }}</a>
                 @endif
                 <a href="mailto:{{ $piSiteEmail }}">{{ $piSiteEmail }}</a>
-                <span style="display:inline-flex;align-items:center;">
-                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $piSitePhone) }}" dir="ltr">{{ $piSitePhone }}</a>
-                    @include('web.default.includes.whatsapp_link', ['phone' => $piSitePhone])
-                </span>
+                @if($piSitePhone)
+                    <span style="display:inline-flex;align-items:center;">
+                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $piSitePhone) }}" dir="ltr">{{ $piSitePhone }}</a>
+                        @include('web.default.includes.whatsapp_link', ['phone' => $piSitePhone])
+                    </span>
+                @endif
             </span>
         </div>
     </div>

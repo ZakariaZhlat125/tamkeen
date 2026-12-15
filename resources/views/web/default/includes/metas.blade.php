@@ -3,30 +3,28 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 @include('web.default.includes.seo_tags')
 
 @if (isset($pageDescription) and !empty($pageDescription))
-    <meta name="description" content="{{ $pageDescription }}">
-    <meta property="og:description" content="{{ (!empty($ogDescription)) ? $ogDescription : $pageDescription }}">
-    <meta name='twitter:description' content='{{ (!empty($ogDescription)) ? $ogDescription : $pageDescription }}'>
+    <meta name="description" content="{{ \App\Support\TamkeenBrand::text($pageDescription) }}">
+    <meta property="og:description" content="{{ \App\Support\TamkeenBrand::text($ogDescription ?? $pageDescription) }}">
+    <meta name='twitter:description' content='{{ \App\Support\TamkeenBrand::text($ogDescription ?? $pageDescription) }}'>
 @endif
 <meta name="keywords" content="تمكين, تمكين للتدريب والاستشارات, مركز تمكين, Tamkeen, Tamkeen Training Center, Tamkeen">
-<link rel='shortcut icon' type='image/x-icon' href="{{ url(!empty($generalSettings['fav_icon']) ? $generalSettings['fav_icon'] : '') }}">
-<link rel="manifest" href="/mix-manifest.json?v=4">
-<meta name="theme-color" content="#FFF">
+<link rel="icon" type="image/png" href="{{ asset(ltrim(config('brand.mark'), '/')) }}">
+<meta name="theme-color" content="#125748">
 <!-- Windows Phone -->
 <meta name="msapplication-starturl" content="/">
-<meta name="msapplication-TileColor" content="#FFF">
-<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="msapplication-TileColor" content="#125748">
+<meta name="msapplication-TileImage" content="{{ asset(ltrim(config('brand.mark'), '/')) }}">
 <!-- iOS Safari -->
 <meta name="apple-mobile-web-app-title" content="{{ !empty($generalSettings['site_name']) ? $generalSettings['site_name'] : '' }}">
-<link rel="apple-touch-icon" href="{{ url(!empty($generalSettings['fav_icon']) ? $generalSettings['fav_icon'] : '') }}">
+<link rel="apple-touch-icon" href="{{ asset(ltrim(config('brand.mark'), '/')) }}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <!-- Android -->
-<link rel='icon' href='{{ url(!empty($generalSettings['fav_icon']) ? $generalSettings['fav_icon'] : '') }}'>
 <meta name="application-name" content="{{ !empty($generalSettings['site_name']) ? $generalSettings['site_name'] : '' }}">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- Other -->
@@ -34,9 +32,9 @@
 <link rel="home" href="{{ url('') }}">
 
 <!-- Open Graph -->
-<meta property='og:title' content='{{ $pageTitle ?? '' }}'>
+<meta property='og:title' content='{{ \App\Support\TamkeenBrand::text($pageTitle ?? __('brand.full_name')) }}'>
 <meta name='twitter:card' content='summary'>
-<meta name='twitter:title' content='{{ $pageTitle ?? '' }}'>
+<meta name='twitter:title' content='{{ \App\Support\TamkeenBrand::text($pageTitle ?? __('brand.full_name')) }}'>
 
 @php
     if (empty($pageMetaImage)) {

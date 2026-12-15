@@ -27,19 +27,19 @@
     <div class="text-center mb-20 mt-10">
         @if($authUser->branch_id == 3)
         <a href="/canada">
-            <img src="/store/1/657400958cf84.png" alt="Logo" class="img-fluid" style="max-height:60px;">
+            @include('web.default.includes.brand_wordmark')
         </a>
         @elseif($authUser->branch_id == 2)
         <a href="/uae">
-            <img src="/store/1/657400958cf84.png" alt="Logo" class="img-fluid" style="max-height:60px;">
+            @include('web.default.includes.brand_wordmark')
         </a>
         @elseif($authUser->branch_id == 4)
         <a href="/egy">
-            <img src="/store/1/657400958cf84.png" alt="Logo" class="img-fluid" style="max-height:60px;">
+            @include('web.default.includes.brand_wordmark')
         </a>
         @else
         <a href="/">
-            <img src="/store/1/657400958cf84.png" alt="Logo" class="img-fluid" style="max-height:60px;">
+            @include('web.default.includes.brand_wordmark')
         </a>
         @endif
     </div>

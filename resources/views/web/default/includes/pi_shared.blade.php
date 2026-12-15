@@ -7,20 +7,20 @@
     <style>
         /* كل الأصناف تبدأ بـ pi- حتى لا تتعارض مع app.css (Bootstrap) */
         :root {
-            --pi-c-bg: #eef6f9;
-            --pi-c-blue: #006ba3;
-            --pi-c-blue-600: #005a8a;
-            --pi-c-blue-800: #0b4f86;
-            --pi-c-sky: #1a8fd0;
-            --pi-c-petrol: #2d4a5c;
-            --pi-c-navy: #0c2b4a;
-            --pi-c-navy-900: #09233e;
-            --pi-c-orange: #f4a340;
-            --pi-c-orange-600: #e58c22;
-            --pi-c-line: #d4e4ec;
+            --pi-c-bg: #f7f8f2;
+            --pi-c-blue: #125748;
+            --pi-c-blue-600: #10493e;
+            --pi-c-blue-800: #0d3029;
+            --pi-c-sky: #287a64;
+            --pi-c-petrol: #52635a;
+            --pi-c-navy: #102f28;
+            --pi-c-navy-900: #0a221d;
+            --pi-c-orange: #d5e884;
+            --pi-c-orange-600: #c5df68;
+            --pi-c-line: #dce7db;
 
-            --pi-f-display: "GE-Dinar-Two", "main-font-family", "Tajawal", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
-            --pi-f-body: "GE-Dinar-Two", "main-font-family", "IBM Plex Sans Arabic", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+            --pi-f-display: "Tajawal", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+            --pi-f-body: "IBM Plex Sans Arabic", "Tajawal", "Segoe UI", Tahoma, sans-serif;
 
             --pi-fs-xs: .8125rem;
             --pi-fs-sm: .9375rem;
@@ -54,7 +54,7 @@
         }
         .pi-btn:hover { color: var(--fg); text-decoration: none; transform: translateY(-2px); box-shadow: 0 10px 22px rgba(12, 43, 74, .18); }
         .pi-btn:hover::after { transform: translateX(-120%); }
-        .pi-btn--orange { --bg: var(--pi-c-orange); }
+        .pi-btn--orange { --bg: var(--pi-c-orange); --fg: #172e29; }
         .pi-btn--orange:hover { --bg: var(--pi-c-orange-600); }
         .pi-btn--blue { --bg: var(--pi-c-blue); }
         .pi-btn--blue:hover { --bg: var(--pi-c-blue-800); }

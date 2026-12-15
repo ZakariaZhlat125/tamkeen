@@ -1272,9 +1272,7 @@
         <div class="wa-chat-box-no-text" id="wa-chat-box-no-text" style="display: none;">
             <div class="wa-chat-box-header">
                 <div class="wa-chat-box-brand-container">
-                    <img class="wa-chat-box-brand"
-                         onerror="this.src= &quot;https://widget.bot.space/images/BotSpaceLogoLight.png&quot;;"
-                         src="public/uploads/main/images/09-12-2023/657400958cf84.png">
+                    @include('web.default.includes.brand_wordmark')
                     <div class="wa-chat-box-brand-indicator"></div>
                 </div>
                 <div class="wa-chat-box-brand-text">

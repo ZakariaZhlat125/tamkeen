@@ -49,7 +49,7 @@
 <body>
     <div class="header">
         <div class="logo">
-            <img src="https://ejaabi.com/public/uploads/main/images/09-12-2023/657400958cf84.png" alt="Logo">
+            <img src="{{ public_path(ltrim(config('brand.mark'), '/')) }}" alt="{{ __('brand.name') }}">
         </div>
               
     </div>

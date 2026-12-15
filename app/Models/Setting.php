@@ -192,7 +192,20 @@ class Setting extends Model implements TranslatableContract
      */
     static function getGeneralSettings($key = null)
     {
-        return self::getSetting(self::$general, self::$generalName, $key);
+        $brand = [
+            'site_name' => trans('brand.full_name'),
+            'site_email' => config('brand.email'),
+            'site_phone' => config('brand.phone'),
+            'logo' => config('brand.mark'),
+            'footer_logo' => config('brand.mark'),
+            'fav_icon' => config('brand.mark'),
+        ];
+
+        if ($key !== null) {
+            return array_key_exists($key, $brand) ? $brand[$key] : self::getSetting(self::$general, self::$generalName, $key);
+        }
+
+        return array_replace((array) self::getSetting(self::$general, self::$generalName), $brand);
     }
 
     /**

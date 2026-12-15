@@ -1894,6 +1894,9 @@ function getStatisticsSettings($key = null)
 function getThemeColorsSettings($admin = false)
 {
     $settings = App\Models\Setting::getThemeColorsSettings();
+    if (!$admin) {
+        $settings = array_replace((array) $settings, config('brand.colors'));
+    }
 
     $result = '';
 
@@ -2319,33 +2322,39 @@ function getTranslateAttributeValue($model, $key, $loca = null)
         $locale = $contentLocale['locale']; // for admin edit contents
     }
 
-    try {
-        $locale = !empty($loca) ? $loca : $locale;
+    $locale = !empty($loca) ? $loca : $locale;
+    if ($model->getTable() === 'settings' && in_array($model->name, \App\Models\Setting::getSettingsWithDefaultLocal(), true)) {
+        $locale = \App\Models\Setting::$defaultSettingsLocale;
+    }
 
-        if ($model->getTable() === 'settings' and in_array($model->name, \App\Models\Setting::getSettingsWithDefaultLocal())) {
-            $locale = \App\Models\Setting::$defaultSettingsLocale;
-        }
+    $locale = mb_strtolower($locale);
+    $model->locale = $locale;
+    $translation = $model->translate($locale);
+    if ($translation) {
+        return $translation->{$key};
+    }
 
-        $model->locale = $locale;
-
-        return $model->translate(mb_strtolower($locale))->{$key};
-    } catch (\Exception $e) {
-        // this conditions get client side
-
-        if (empty($contentLocale) and empty($loca)) { //  first get translate by site default language
-            $defaultLocale = getDefaultLocale();
-
-            return getTranslateAttributeValue($model, $key, $defaultLocale);
-        } elseif ((!empty($loca) or !$isEditModel) and $loca != 'en' and !empty($model->translations) and count($model->translations)) { // if not translate by site default language get translate by English language
-            return getTranslateAttributeValue($model, $key, 'en');
-        } else if ((!empty($loca) or !$isEditModel) and !empty($model->translations) and count($model->translations)) { // if not default and English get translate by first locale
-            $translations = $model->translations->first();
-
-            return getTranslateAttributeValue($model, $key, $translations->locale);
-        }
-
+    if ($isEditModel && empty($loca)) {
         return '';
     }
+
+    $fallbacks = ['en', $model->translations->first()?->locale];
+    if (empty($contentLocale) && empty($loca)) {
+        array_unshift($fallbacks, getDefaultLocale());
+    }
+
+    foreach (array_unique(array_map('mb_strtolower', array_filter($fallbacks))) as $fallback) {
+        if ($fallback === $locale) {
+            continue;
+        }
+
+        if ($translation = $model->translate($fallback)) {
+            $model->locale = $fallback;
+            return $translation->{$key};
+        }
+    }
+
+    return '';
 }
 
 function getContentLocale()

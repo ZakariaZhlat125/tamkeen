@@ -5,7 +5,7 @@
     @include('web.default.includes.metas')
     <meta name="robots" content="noindex, nofollow">
 
-    <title>Tamkeen for Training and Consulting Inc - {{ $pageTitle ?? '' }}</title>
+    @include('web.default.includes.brand_title')
 
     <!-- General CSS File -->
     <link rel="stylesheet" href="/assets/default/vendors/sweetalert2/dist/sweetalert2.min.css">
@@ -26,6 +26,7 @@
     @if(!empty($generalSettings['preloading']) and $generalSettings['preloading'] == '1')
         @include('admin.includes.preloading')
     @endif
+    <link rel="stylesheet" href="{{ versionedAsset('home-tk/identity.css') }}">
 </head>
 
 <body>

@@ -53,7 +53,7 @@
     // شبكة نقاط "بيانات" تضيء حيث يكون التدفق أقوى
     ' vec2 gp=gl_FragCoord.xy/(22.*uDpr);vec2 g=fract(gp)-.5;',
     ' float dotm=smoothstep(.11,.0,length(g))*(.08+.9*smoothstep(.45,.85,f+.25*exp(-md*3.)));',
-    ' col+=vec3(.65,.88,1.)*dotm*.16*uDots;',
+    ' col+=vec3(.64,.91,.78)*dotm*.16*uDots;',
     // تظليل الحواف + حبيبات
     ' vec2 v=uv-.5;col*=1.-.55*dot(v,v);',
     ' col+=(h(gl_FragCoord.xy+fract(uTime*7.))-.5)*.03;',
@@ -62,8 +62,8 @@
   ].join('\n');
 
   var PALETTES = {
-    hero: { c0: '#04172a', c1: '#0a5f96', c2: '#38b6f0', acc: '#f4a340', dots: 1 },
-    cta: { c0: '#051c33', c1: '#006ba3', c2: '#6fe0ff', acc: '#f4a340', dots: .6 }
+    hero: { c0: '#0a241f', c1: '#125748', c2: '#70c7a4', acc: '#d5e884', dots: .6 },
+    cta: { c0: '#102f28', c1: '#17483d', c2: '#9be9cc', acc: '#d5e884', dots: .4 }
   };
 
   function hex(c) { c = parseInt(c.slice(1), 16); return [(c >> 16 & 255) / 255, (c >> 8 & 255) / 255, (c & 255) / 255]; }

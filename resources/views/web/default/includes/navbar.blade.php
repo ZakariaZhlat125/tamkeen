@@ -7,8 +7,7 @@
     $piBase = '/' . $piLocale;
     $piCurrentPath = trim(request()->path(), '/');
     $piCurrentQuery = request()->query();
-    $piLogo = !empty($generalSettings['logo']) ? $generalSettings['logo'] : null;
-    $piSiteName = !empty($generalSettings['site_name']) ? $generalSettings['site_name'] : '';
+    $piSiteName = __('brand.full_name');
     $piQuoteUrl = $piBase . '/request-quotation';
 
     $piIsActive = function ($url) use ($piLocale, $piCurrentPath, $piCurrentQuery) {
@@ -47,7 +46,7 @@
                 continue;
             }
 
-            $piItem = ['title' => $category->title, 'url' => null, 'active' => false, 'children' => []];
+            $piItem = ['title' => \App\Support\TamkeenBrand::text($category->title), 'url' => null, 'active' => false, 'children' => []];
 
             if (count($category->subCategories)) {
                 foreach ($category->subCategories as $subCategory) {
@@ -55,11 +54,14 @@
                         continue;
                     }
 
-                    $piChildUrl = $subCategory->getUrl();
+                    $piChildUrl = \App\Support\TamkeenBrand::link($subCategory->getUrl());
+                    if ($piChildUrl === null) {
+                        continue;
+                    }
                     $piChildActive = $piIsActive($piChildUrl);
 
                     $piItem['children'][] = [
-                        'title' => $subCategory->title,
+                        'title' => \App\Support\TamkeenBrand::text($subCategory->title),
                         'url' => $piChildUrl,
                         'icon' => $subCategory->icon,
                         'active' => $piChildActive,
@@ -73,7 +75,7 @@
                 }
             } else {
                 if (Illuminate\Support\Str::contains($category->slug, 'https://')) {
-                    $piItem['url'] = $category->slug;
+                    $piItem['url'] = \App\Support\TamkeenBrand::link($category->slug) ?? $piBase;
                 } elseif (Illuminate\Support\Str::contains($category->slug, '/')) {
                     $piItem['url'] = $piBase;
                 } else {
@@ -103,6 +105,12 @@
                 $piMenu[$piIndex]['active'] = true;
                 $piMenu[$piIndex]['children'][$piChildIndex]['active'] = true;
             }
+        }
+    }
+    if (!$piMenu) {
+        foreach (['classes' => __('home.courses'), 'about' => __('home.about_us'), 'blog' => __('home.blog'), 'contact' => __('home.contact_us')] as $path => $title) {
+            $url = $piBase . '/' . $path;
+            $piMenu[] = ['title' => $title, 'url' => $url, 'active' => $piIsActive($url), 'children' => []];
         }
     }
 @endphp
@@ -270,9 +278,7 @@
 <header id="navbar" class="pi-header">
     <div class="pi-container pi-nav {{ (!empty($isPanel) and $isPanel) ? 'pi-container--fluid' : '' }}">
         <a class="pi-brand" href="{{ $piBase }}" aria-label="{{ $piSiteName }}">
-            @if(!empty($piLogo))
-                <img src="{{ $piLogo }}" alt="{{ $piSiteName }}">
-            @endif
+            @include('web.default.includes.brand_wordmark')
         </a>
 
         <nav class="pi-nav-main" aria-label="{{ trans('navbar.main_menu') }}">
@@ -341,9 +347,7 @@
 <div class="pi-drawer-backdrop" id="piDrawerBackdrop"></div>
 <aside class="pi-drawer" id="piDrawer" aria-label="{{ trans('navbar.main_menu') }}" aria-hidden="true">
     <div class="pi-drawer-top">
-        @if(!empty($piLogo))
-            <img src="{{ $piLogo }}" alt="{{ $piSiteName }}">
-        @endif
+        @include('web.default.includes.brand_wordmark')
 
         <button type="button" class="pi-drawer-close" id="piDrawerClose" aria-label="{{ trans('navbar.close_menu') }}">
             <svg aria-hidden="true"><use href="#pi-i-close"/></svg>

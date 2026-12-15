@@ -51,8 +51,8 @@
         }
     }
 
-    $seoNameAr = 'تمكين للتدريب والاستشارات';
-    $seoNameEn = 'Tamkeen for Training and Consulting';
+    $seoNameAr = __('brand.full_name', [], 'ar');
+    $seoNameEn = __('brand.full_name', [], 'en');
 @endphp
 <meta name="robots" content="{{ $seoRobots }}">
 @if(!$seoIsPrivate)
@@ -87,13 +87,11 @@
         'url' => $seoRoot . '/',
         'logo' => $seoLogo,
         'foundingDate' => '2011',
-        'sameAs' => [
-            '#',
-            'https://www.facebook.com/EjabeeInteraction',
-            '#',
-            '#',
-        ],
     ];
+    $seoSocials = array_values(array_filter(config('brand.socials'), fn ($url) => is_string($url) && str_starts_with($url, 'https://')));
+    if ($seoSocials) {
+        $seoOrganization['sameAs'] = $seoSocials;
+    }
     $seoWebsite = [
         '@context' => 'https://schema.org',
         '@type' => 'WebSite',

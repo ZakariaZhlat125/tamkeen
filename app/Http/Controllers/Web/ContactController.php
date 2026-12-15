@@ -61,7 +61,7 @@ class ContactController extends Controller
 
 
 try {
-        sendNotificationToEmail('contact_message_submission_for_admin', $notifyOptions, "info@tamkeen-training.com");
+        sendNotificationToEmail('contact_message_submission_for_admin', $notifyOptions, config('brand.email'));
 
         
     \Log::info('Contact form email sent from: ' . $data['email']);

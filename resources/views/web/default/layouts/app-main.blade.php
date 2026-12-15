@@ -19,7 +19,7 @@
     }
 
     @endphp
-    <title>{{ $pageTitle ?? '' }}{{ !empty($generalSettings['site_name']) ? (' - '.trans('app.title_page')) : '' }}</title>
+    @include('web.default.includes.brand_title')
     <script src="https://kit.fontawesome.com/ea345573be.js" crossorigin="anonymous"></script>
     <!-- General CSS File -->
     
@@ -96,6 +96,7 @@
         var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(s, x);
     })();
 </script>
+    <link rel="stylesheet" href="{{ versionedAsset('home-tk/identity.css') }}">
 </head>
 @if($isRtl)
 <body  dir="rtl" class="rtl">

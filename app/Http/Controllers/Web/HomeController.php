@@ -366,8 +366,8 @@ class HomeController extends Controller
         }
 
         $sliders=Slider::where('status',1)->where('branch_id',1)->get();
-        $showcasePartners = BranchShowcaseItem::visibleFor(1, BranchShowcaseItem::SECTION_PARTNERS, BranchShowcaseItem::PAGE_HOME)->get();
-        $showcaseClients = BranchShowcaseItem::visibleFor(1, BranchShowcaseItem::SECTION_FEATURED_CLIENTS, BranchShowcaseItem::PAGE_HOME)->get();
+        $showcasePartners = BranchShowcaseItem::itemsFor(1, BranchShowcaseItem::SECTION_PARTNERS, BranchShowcaseItem::PAGE_HOME);
+        $showcaseClients = BranchShowcaseItem::itemsFor(1, BranchShowcaseItem::SECTION_FEATURED_CLIENTS, BranchShowcaseItem::PAGE_HOME);
 
         $data = [
             'pageTitle' => $pageTitle,
@@ -825,8 +825,8 @@ if ($latestWebinars->isEmpty() && $selectedTrackCategory === '') {
         }
 
         $sliders=Slider::where('status',1)->where('branch_id',1)->get();
-        $showcasePartners = BranchShowcaseItem::visibleFor(1, BranchShowcaseItem::SECTION_PARTNERS, BranchShowcaseItem::PAGE_HOME)->get();
-        $showcaseClients = BranchShowcaseItem::visibleFor(1, BranchShowcaseItem::SECTION_FEATURED_CLIENTS, BranchShowcaseItem::PAGE_HOME)->get();
+        $showcasePartners = BranchShowcaseItem::itemsFor(1, BranchShowcaseItem::SECTION_PARTNERS, BranchShowcaseItem::PAGE_HOME);
+        $showcaseClients = BranchShowcaseItem::itemsFor(1, BranchShowcaseItem::SECTION_FEATURED_CLIENTS, BranchShowcaseItem::PAGE_HOME);
 
         $data = [
             'pageTitle' => $pageTitle,
@@ -1199,8 +1199,8 @@ if ($latestWebinars->isEmpty() && $selectedTrackCategory === '') {
 
         $canadaBranchId = Branch::withoutGlobalScopes()->where('subdomain', 'canada')->value('id') ?? 3;
         $sliders=Slider::where('branch_id',2)->get();
-        $showcasePartners = BranchShowcaseItem::visibleFor($canadaBranchId, BranchShowcaseItem::SECTION_PARTNERS, BranchShowcaseItem::PAGE_HOME)->get();
-        $showcaseClients = BranchShowcaseItem::visibleFor($canadaBranchId, BranchShowcaseItem::SECTION_FEATURED_CLIENTS, BranchShowcaseItem::PAGE_HOME)->get();
+        $showcasePartners = BranchShowcaseItem::itemsFor($canadaBranchId, BranchShowcaseItem::SECTION_PARTNERS, BranchShowcaseItem::PAGE_HOME);
+        $showcaseClients = BranchShowcaseItem::itemsFor($canadaBranchId, BranchShowcaseItem::SECTION_FEATURED_CLIENTS, BranchShowcaseItem::PAGE_HOME);
         // return $sliders;
         $data = [
             'pageTitle' => $pageTitle,
@@ -1810,8 +1810,8 @@ $data = [
     }
 
     public function about(){
-        $showcasePartners = BranchShowcaseItem::visibleFor(1, BranchShowcaseItem::SECTION_PARTNERS, BranchShowcaseItem::PAGE_ABOUT)->get();
-        $showcaseClients = BranchShowcaseItem::visibleFor(1, BranchShowcaseItem::SECTION_FEATURED_CLIENTS, BranchShowcaseItem::PAGE_ABOUT)->get();
+        $showcasePartners = BranchShowcaseItem::itemsFor(1, BranchShowcaseItem::SECTION_PARTNERS, BranchShowcaseItem::PAGE_ABOUT);
+        $showcaseClients = BranchShowcaseItem::itemsFor(1, BranchShowcaseItem::SECTION_FEATURED_CLIENTS, BranchShowcaseItem::PAGE_ABOUT);
 
          $data = [
                     'pageTitle' => trans('app.menu_2'),

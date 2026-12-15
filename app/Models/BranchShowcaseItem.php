@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
 
 class BranchShowcaseItem extends Model
 {
@@ -71,6 +72,16 @@ class BranchShowcaseItem extends Model
     public function branch()
     {
         return $this->belongsTo(Branch::class);
+    }
+
+    public static function itemsFor($branchId, $section, $page)
+    {
+        $model = new static();
+        if (!Schema::hasTable($model->getTable())) {
+            return $model->newCollection();
+        }
+
+        return $model->newQuery()->visibleFor($branchId, $section, $page)->get();
     }
 
     public function scopeVisibleFor($query, $branchId, $section, $page)

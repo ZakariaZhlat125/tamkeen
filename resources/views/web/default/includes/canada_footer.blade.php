@@ -43,16 +43,16 @@
     position: absolute;
     inset: 0;
     opacity: 0.15;
-    background-color: #eef2f6;
+    background-color: #edf2e8;
     z-index: 1;
 }
 </style>
 
-<footer class="footer  position-relative user-select-none" style="background:#eef2f6;direction: ltr;">
+<footer class="footer  position-relative user-select-none" style="background:#edf2e8;direction: ltr;">
     <div class="container">
         <div class="row">
             <div class="col-12">
-                <div class="footer-subscribe d-block d-md-flex align-items-center justify-content-between" style="background: #eef2f6;">
+                <div class="footer-subscribe d-block d-md-flex align-items-center justify-content-between" style="background: #edf2e8;">
                 </div>
             </div>
         </div>
@@ -81,19 +81,19 @@
                             <span class="header d-block font-weight-bold mt-20 mb-3" style="color: #12669f !important;">Policies</span>
                             <div class="mt-20 footer-links" style="    font-weight: 500;">
                                 <p style="line-height: 23px;">
-                                    <a style="color:#4f547b;" href="/{{ app()->getLocale() }}/canada/policy" target="_blank" class="text-decoration-none">Privacy policies</a>
+                                    <a style="color:#43594e;" href="/{{ app()->getLocale() }}/canada/policy" target="_blank" class="text-decoration-none">Privacy policies</a>
                                 </p>
                                 <p style="line-height: 23px;">
-                                    <a style="color:#4f547b;" href="/{{ app()->getLocale() }}/canada/commitment/copyright" target="_blank" class="text-decoration-none">Commitment to intellectual property rights</a>
+                                    <a style="color:#43594e;" href="/{{ app()->getLocale() }}/canada/commitment/copyright" target="_blank" class="text-decoration-none">Commitment to intellectual property rights</a>
                                 </p>
                                 <p style="line-height: 23px;">
-                                    <a style="color:#4f547b;" href="/{{ app()->getLocale() }}/canada/support/policy" target="_blank" class="text-decoration-none">Technical support policy</a>
+                                    <a style="color:#43594e;" href="/{{ app()->getLocale() }}/canada/support/policy" target="_blank" class="text-decoration-none">Technical support policy</a>
                                 </p>
                                 <p style="line-height: 23px;">
-                                    <a style="color:#4f547b;" href="/{{ app()->getLocale() }}/canada/academic" target="_blank" class="text-decoration-none">Academic integrity policy</a>
+                                    <a style="color:#43594e;" href="/{{ app()->getLocale() }}/canada/academic" target="_blank" class="text-decoration-none">Academic integrity policy</a>
                                 </p>
                                 <p style="line-height: 23px;">
-                                    <a style="color:#4f547b;" href="/{{ app()->getLocale() }}/canada/Virtual" target="_blank" class="text-decoration-none">Virtual attendance policy</a>
+                                    <a style="color:#43594e;" href="/{{ app()->getLocale() }}/canada/Virtual" target="_blank" class="text-decoration-none">Virtual attendance policy</a>
                                 </p>
                             </div>
                         </div>
@@ -102,16 +102,16 @@
                             <span class="header d-block font-weight-bold mt-20 mb-3" style="color: #12669f !important;">Company Info</span>
                             <div class="mt-20 footer-links">
                                 <p style="line-height: 23px;">
-                                    <a style="color:#4f547b;" href="/{{ app()->getLocale() }}/canada/classes?sort=newest" target="_blank" class="text-decoration-none">Courses</a>
+                                    <a style="color:#43594e;" href="/{{ app()->getLocale() }}/canada/classes?sort=newest" target="_blank" class="text-decoration-none">Courses</a>
                                 </p>
                                 <p style="line-height: 23px;">
-                                    <a style="color:#4f547b;" href="/{{ app()->getLocale() }}/aboutUs/canada" target="_blank" class="text-decoration-none">About us</a>
+                                    <a style="color:#43594e;" href="/{{ app()->getLocale() }}/aboutUs/canada" target="_blank" class="text-decoration-none">About us</a>
                                 </p>
                                 <p style="line-height: 23px;">
-                                    <a style="color:#4f547b;" href="{{ url('/en/contactus') }}" target="_blank" class="text-decoration-none">Contact us</a>
+                                    <a style="color:#43594e;" href="{{ url('/en/contactus') }}" target="_blank" class="text-decoration-none">Contact us</a>
                                 </p>
                                 <p style="line-height: 23px;">
-                                    <a style="color:#4f547b;" href="/{{ app()->getLocale() }}/canada/term" target="_blank" class="text-decoration-none">Terms and Conditions</a>
+                                    <a style="color:#43594e;" href="/{{ app()->getLocale() }}/canada/term" target="_blank" class="text-decoration-none">Terms and Conditions</a>
                                 </p>
 
                             </div>
@@ -126,7 +126,7 @@
                             @if(!empty($footerColumns[$column]['value']))
                         <div class="mt-20" style="
                             text-align: left;
-                            color: #4f547b;
+                            color: #43594e;
                             font-weight: 500;
                             line-height: 0.4;">
                             
@@ -141,52 +141,19 @@
                             <div class="footer-logo mb-4">  <!-- مسافة أسفل اللوجو -->
                                 <a href="/canada">
                                     @if(!empty($generalSettings['footer_logo']))
-                                        <img src="{{ asset('store/1/657400958cf84.png') }}" class="img-cover" alt="footer logo" />
+                                        @include('web.default.includes.brand_wordmark')
                                     @endif
                                 </a>
                             </div>
                         <hr style="margin-top: 16px;
     margin-bottom: 16px;
     border: 0;
-    border-top: 1px solid #4f547b">
+    border-top: 1px solid #43594e">
                             <!-- Social -->
-                        <div class="footer-social mb-3 mt-3"> 
-                            <ul style="    gap: 24px;" class="d-flex social-icon social-icon-border-none text-22">
-                            <li>
-                                 <a style="font-size: 22px;color: #6e7393 !important;" href="https://www.facebook.com/EjabeeInteraction" class="icon social-icon social-icon-facebook-square text-22 text-green-700 hover:svg-white fab fa-facebook-square" target="_blank">
-                                </a>
-</li>
-                            <li>
-                                <a style="font-size: 22px;color: #6e7393 !important;" href="#" target="_blank">
-                                     <style>
-                                    .fontawesomesvgf {width: 1em;
-                                    height: 1em;
-                                    vertical-align: -.125em;
-                                    fill:#4f547b;
-                                    }
-                                    </style>
-                                <svg class="fontawesomesvgf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
-                                    <path d="M376.6 84.5c11.3-13.6 9.5-33.8-4.1-45.1s-33.8-9.5-45.1 4.1L192 206 56.6 43.5C45.3 29.9 25.1 28.1 11.5 39.4S-3.9 70.9 7.4 84.5L150.3 256 7.4 427.5c-11.3 13.6-9.5 33.8 4.1 45.1s33.8 9.5 45.1-4.1L192 306 327.4 468.5c11.3 13.6 31.5 15.4 45.1 4.1s15.4-31.5 4.1-45.1L233.7 256 376.6 84.5z"></path>
-                                </svg>
-                            </a>
-                            </li>
-                            <li>
-                                 <a style="font-size: 22px;color: #6e7393 !important;" href="#" class="icon social-icon social-icon-facebook-square text-22 text-green-700 hover:svg-white fab fa-linkedin" target="_blank">
-                                </a>
-                            </li>
-                            <li>
-                                 <a style="font-size: 22px;color: #6e7393 !important;" href="#" class="icon social-icon social-icon-facebook-square text-22 text-green-700 hover:svg-white fab fa-instagram" target="_blank">
-                                </a>
-</li>
-                            <li>
-                                 <a style="font-size: 22px;color: #6e7393 !important;" href="https://t.snapchat.com/6OG4LLJP" class="icon social-icon social-icon-facebook-square text-22 text-green-700 hover:svg-white fab fa-snapchat" target="_blank">
-                                </a>
-</li>
-                            </ul>
-                        </div>                       
+                        @include('web.default.includes.brand_social_links')
                             <span class="header d-block  font-weight-bold text-center">{{ trans('footer.join_us_today') }}</span>
                         
-                            <div class="footer-subscribe" style="background: #eef2f6;">
+                            <div class="footer-subscribe" style="background: #edf2e8;">
                         
                                 <div class="subscribe-input bg-white p-10 flex-grow-1 mt-30 mt-md-0 mb-4">
                                     <form action="/newsletters" method="post">
@@ -205,7 +172,7 @@
                                 </div>
                         
                                 <div class="subscribe-input bg-white p-10 flex-grow-1 mt-30 mt-md-20" style="justify-content: center; display: flex;">
-                                    <img src="https://ejaabi.com/public/assets/pay.jpeg" style="max-width:137px" />
+                                    <img src="{{ asset('pay.jpeg') }}" style="max-width:137px" />
                                 </div>
                             </div>
                         </div>

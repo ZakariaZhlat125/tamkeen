@@ -28,18 +28,28 @@
     ];
 
     // الشرائح: صورة اللغة ثم الصورة العامة ثم صورة افتراضية
-    $tkSlides = collect($sliders ?? [])->map(function ($slider) use ($tkLocale, $tkImg) {
+    $tkBrandImage = asset(ltrim(config('brand.hero_image'), '/'));
+    $tkSlides = collect($sliders ?? [])->map(function ($slider) use ($tkLocale, $tkBrandImage) {
         $tr = $slider->translate($tkLocale) ?? $slider->translations->first();
-        $image = !empty($tr->image_locale) ? $tr->image_locale : (!empty($slider->image) ? $slider->image : $tkImg . '/hero-1.jpg');
+        $image = $tr->image_locale ?? $slider->image ?? null;
         return [
-            'eyebrow' => $slider->title,
-            'title' => $slider->description,
-            'hint' => !empty($tr->sub_title) ? trim($tr->sub_title) : null,
-            'image' => asset($image),
-            'b1' => $slider->button1_title, 'b1l' => $slider->button1_link,
-            'b2' => $slider->button2_title, 'b2l' => $slider->button2_link,
+            'eyebrow' => \App\Support\TamkeenBrand::text($slider->title),
+            'title' => \App\Support\TamkeenBrand::text($slider->description),
+            'hint' => !empty($tr->sub_title) ? \App\Support\TamkeenBrand::text(trim($tr->sub_title)) : null,
+            'image' => $image ? asset($image) : $tkBrandImage,
+            'b1' => \App\Support\TamkeenBrand::text($slider->button1_title),
+            'b1l' => \App\Support\TamkeenBrand::link($slider->button1_link),
+            'b2' => \App\Support\TamkeenBrand::text($slider->button2_title),
+            'b2l' => \App\Support\TamkeenBrand::link($slider->button2_link),
         ];
-    })->values();
+    })->filter(fn ($slide) => filled($slide['title']))->values()->prepend([
+        'eyebrow' => __('brand.full_name'),
+        'title' => __('brand.home_title'),
+        'hint' => __('brand.home_description'),
+        'image' => $tkBrandImage,
+        'b1' => __('home.tk_explore'), 'b1l' => null,
+        'b2' => __('home.Contact_us'), 'b2l' => $tkContactUrl,
+    ]);
     $tkFirst = $tkSlides->first();
 
     // الإحصائيات (المخصصة من لوحة التحكم)
@@ -117,8 +127,7 @@
                     <div class="tk-slide-tabs" role="tablist" data-tk-reveal style="--d:.32s" aria-label="{{ __('home.slider_label') }}">
                         @foreach ($tkSlides as $i => $slide)
                             <button type="button" role="tab" class="tk-slide-tab {{ $i === 0 ? 'is-active' : '' }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}" data-tk-slide="{{ $i }}">
-                                <span class="tk-slide-tab-num">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                                <span class="tk-slide-tab-label">{{ $slide['eyebrow'] }}</span>
+                                <span class="tk-slide-tab-label">{{ $slide['eyebrow'] ?: $slide['title'] }}</span>
                                 <span class="tk-slide-tab-bar"><i></i></span>
                             </button>
                         @endforeach
@@ -131,7 +140,7 @@
                 <div class="tk-orbit" aria-hidden="true"><span></span><span></span></div>
                 <div class="tk-hero-card tk-tilt" data-tk-tilt="10">
                     <div class="tk-hero-card-media">
-                        <img src="{{ $tkFirst['image'] ?? asset($tkImg . '/hero-1.jpg') }}" data-tk-slide-img data-fallback="{{ asset($tkImg . '/hero-1.jpg') }}" alt="" fetchpriority="high">
+                        <img src="{{ $tkFirst['image'] }}" data-tk-slide-img data-fallback="{{ $tkBrandImage }}" alt="" fetchpriority="high">
                     </div>
                     <div class="tk-hero-card-shine" aria-hidden="true"></div>
                 </div>
@@ -139,8 +148,8 @@
                 @if ($tkStats->count())
                     @foreach ($tkStats->take(2) as $stat)
                         <div class="tk-float-card tk-float-card--{{ $loop->index }}" aria-hidden="true">
-                            <span class="tk-float-ico" style="--c:{{ $stat['color'] ?: '#f4a340' }}"><svg><use href="#tk-i-{{ $loop->index ? 'group' : 'chart' }}"/></svg></span>
-                            <span><b data-tk-count="{{ $stat['count'] }}">0</b><small>{{ $stat['title'] }}</small></span>
+                            <span class="tk-float-ico"><svg><use href="#tk-i-{{ $loop->index ? 'group' : 'chart' }}"/></svg></span>
+                            <span><b data-tk-count="{{ $stat['count'] }}">{{ $stat['count'] }}</b><small>{{ \App\Support\TamkeenBrand::text($stat['title']) }}</small></span>
                         </div>
                     @endforeach
                 @endif

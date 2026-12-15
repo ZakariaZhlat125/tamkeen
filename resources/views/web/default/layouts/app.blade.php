@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 
 @php
     $rtlLanguages = !empty($generalSettings['rtl_languages']) ? $generalSettings['rtl_languages'] : [];
 
 
-    $isRtl = ((in_array(mb_strtoupper(app()->getLocale()), $rtlLanguages)) or (!empty($generalSettings['rtl_layout']) and $generalSettings['rtl_layout'] == 1));
+    $isRtl = app()->getLocale() === 'ar' || in_array(mb_strtoupper(app()->getLocale()), $rtlLanguages) || (!empty($generalSettings['rtl_layout']) && $generalSettings['rtl_layout'] == 1);
 
 @endphp
 
 <head>
     @include('web.default.includes.metas')
 
-    <title>@if(!empty($seoFullTitle)){{ $seoFullTitle }}@else{{ $pageTitle ?? '' }}{{ !empty($generalSettings['site_name']) ? (' - '.(app()->getLocale() == 'ar' ? $generalSettings['site_name'] : trans('app.title_page'))) : '' }}@endif</title>
+    @include('web.default.includes.brand_title')
 
     <!-- General CSS File -->
     <link rel="stylesheet" href="/assets/default/vendors/sweetalert2/dist/sweetalert2.min.css">
@@ -59,6 +59,8 @@
 
         {!! getThemeColorsSettings() !!}
     </style>
+
+    <link rel="stylesheet" href="{{ versionedAsset('home-tk/identity.css') }}">
 
 
     @if(!empty($generalSettings['preloading']) and $generalSettings['preloading'] == '1')

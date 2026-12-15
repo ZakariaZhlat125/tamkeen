@@ -38,7 +38,7 @@ return [
     'Contact_us' => 'Contact us',
     'details' => 'details',
     'company_name' => 'Tamkeen for Training & Consulting',
-    'about_desc' => 'Tamkeen for Training and Consulting (Positive) is one of the most important houses of expertise in the field of integrated administrative and educational training and consulting. ',
+    'about_desc' => 'Tamkeen provides professional training and consulting for individuals and organisations.',
     'various_fields' => 'various fields',
     'policies' => 'Policies',
     'privacy_policy' => 'Privacy Policy',

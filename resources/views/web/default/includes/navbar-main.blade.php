@@ -53,7 +53,7 @@
                         <i class="fa fa-bars"></i>
                     </button>
                     <a class="navbar-brand" href="/{{ app()->getLocale() }}">
-                        <img src="/store/1/logoGR.png" class="logo" alt="Logo">
+                        @include('web.default.includes.brand_wordmark')
                     </a>
                 </div>
                 <!-- End Header Navigation -->

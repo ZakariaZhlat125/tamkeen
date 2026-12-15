@@ -1,0 +1,69 @@
+:root {
+  --tamkeen-deep: #0d3029;
+  --tamkeen-pine: #125748;
+  --tamkeen-forest: #17483d;
+  --tamkeen-mint: #9be9cc;
+  --tamkeen-lime: #d5e884;
+  --tamkeen-paper: #f7f8f2;
+  --tamkeen-ink: #172e29;
+  --tamkeen-text: #52635a;
+  --tamkeen-border: #dce7db;
+  --tamkeen-font: "IBM Plex Sans Arabic", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+
+  --primary: var(--tamkeen-pine);
+  --primary-border: var(--tamkeen-pine);
+  --primary-hover: var(--tamkeen-deep);
+  --primary-border-hover: var(--tamkeen-deep);
+  --primary-btn-color: #fff;
+  --primary-btn-color-hover: #fff;
+  --primary-btn-shadow: rgba(18, 87, 72, .16);
+  --primary-btn-shadow-hover: rgba(18, 87, 72, .27);
+  --body_bg: var(--tamkeen-paper);
+}
+
+body {
+  background-color: var(--tamkeen-paper);
+  color: var(--tamkeen-ink);
+}
+
+.tamkeen-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .62rem;
+  color: var(--tamkeen-deep);
+  font-family: var(--tamkeen-font);
+  white-space: nowrap;
+}
+
+.tamkeen-wordmark img {
+  display: block;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: none;
+  object-fit: contain;
+}
+
+.tamkeen-wordmark strong,
+.tamkeen-wordmark small {
+  display: block;
+  font-family: inherit;
+  line-height: 1.12;
+}
+
+.tamkeen-wordmark strong {
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.tamkeen-wordmark small {
+  margin-block-start: .22rem;
+  color: var(--tamkeen-text);
+  font-size: .67rem;
+  font-weight: 600;
+}
+
+@media (max-width: 460px) {
+  .tamkeen-wordmark { gap: .38rem; }
+  .tamkeen-wordmark strong { font-size: 1.27rem; }
+  .tamkeen-wordmark small { font-size: .58rem; }
+}
