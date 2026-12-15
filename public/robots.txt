@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+# Administrative and private areas
+Disallow: /admin
+Disallow: /panel
+Disallow: /login
+Disallow: /register
+Disallow: /password/
+Disallow: /cart
+Disallow: /payments
+Disallow: /horizon
+Disallow: /telescope
+
+# Internal search results (crawl bloat)
+Disallow: /search
+Disallow: /ar/search
+Disallow: /en/search
+Disallow: /*?search=
+Disallow: /*?tag=
+
+# System files
+Disallow: /cgi-bin/
+Disallow: /vendor/
+
+Sitemap: https://tamkeen-training.com/sitemap.xml
