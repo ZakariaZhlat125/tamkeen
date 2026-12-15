@@ -50,9 +50,5 @@ yarn.lock
 
 /storage/app/*.key
 /storage/debugbar/
-/storage/framework/cache/
-/storage/framework/sessions/
-/storage/framework/views/
 /storage/framework/laravel-excel/
-/storage/logs
 firebase-auth.json
