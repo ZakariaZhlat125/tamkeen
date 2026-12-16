@@ -1,7 +1,5 @@
 
 @php
-    $mobileAppSettings = getMobileAppSettings();
-
     $layoutOptions = [
         'appHeader' => false,
         'justMobileApp' => true
@@ -51,7 +49,7 @@
                 <img src="/assets/default/img/home/dot.png" class="mobile-app-section__dots" alt="dots">
 
                 @if(!empty($mobileAppSettings['mobile_app_hero_image']))
-                    <img src="{{ $mobileAppSettings['mobile_app_hero_image'] }}" class="img-cover" alt="trans('update.download_mobile_app_and_enjoy')">
+                    <img src="{{ $mobileAppSettings['mobile_app_hero_image'] }}" class="img-cover" alt="{{ __('update.mobile_app') }}">
                 @endif
             </div>
         </div>

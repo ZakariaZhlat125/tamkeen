@@ -44,7 +44,7 @@ class RebrandTamkeenContent extends Command
             $settings = DB::table('settings')->whereIn('name', [
                 Setting::$generalName, Setting::$seoMetasName, Setting::$homeHeroName,
                 Setting::$homeHeroName2, Setting::$contactPageName, Setting::$themeColorsName,
-                Setting::$footerName, Setting::$pageBackgroundName,
+                Setting::$footerName, Setting::$pageBackgroundName, Setting::$mobileAppSettingsName,
             ])->pluck('name', 'id');
 
             $changes = $this->rebrandTable('setting_translations', ['value'], $apply, $settings);
@@ -115,6 +115,17 @@ class RebrandTamkeenContent extends Command
 
     private function rebrandValue(string $value, ?string $setting, string $locale): string
     {
+        if ($setting === Setting::$mobileAppSettingsName) {
+            $settings = json_decode($value, true);
+            if (is_array($settings)) {
+                $updated = TamkeenBrand::mobileAppSettings($settings);
+
+                return $updated === $settings
+                    ? $value
+                    : json_encode($updated, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+            }
+        }
+
         $decoded = json_decode($value);
         if (!is_array($decoded) && !is_object($decoded)) {
             return TamkeenBrand::content($value);

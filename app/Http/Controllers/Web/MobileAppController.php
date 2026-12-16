@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Support\TamkeenBrand;
 
 class MobileAppController extends Controller
 {
@@ -16,7 +16,8 @@ class MobileAppController extends Controller
 
         $data = [
             'pageTitle' => trans('update.download_mobile_app_and_enjoy'),
-            'pageRobot' => getPageRobotNoIndex()
+            'pageRobot' => getPageRobotNoIndex(),
+            'mobileAppSettings' => TamkeenBrand::mobileAppSettings(getMobileAppSettings() ?? []),
         ];
 
         return view('web.default.mobile_app.index', $data);
